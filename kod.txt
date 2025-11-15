@@ -1,0 +1,7 @@
+ SELECT        urunler.product_id, urunler.product_name, urunler.brand_id, urunler.category_id, urunler.model_year, urunler.list_price, kategoriler.category_id AS Expr1, kategoriler.category_name
+FROM            urunler INNER JOIN
+                         kategoriler ON kategoriler.category_id = urunler.category_id
+WHERE        (urunler.list_price >
+                             (SELECT        AVG(list_price) AS Expr1
+                               FROM            urunler AS urunler_1))
+ORDER BY urunler.list_price
